@@ -90,4 +90,9 @@ ELF 解析加载过程：
 
 ### 12 月 1 日
 
-通过复用 `axhal::paging::PageTable` 的接口，实现了完整的页表分配、回收功能，并且修改 `TaskInner` 结构体，将页表绑定到上面。这样就实现了类似于 rCore 中的 RAII 风格页表。
+- 通过复用 `axhal::paging::PageTable` 的接口，实现了完整的页表分配、回收功能，并且修改 `TaskInner` 结构体，将页表绑定到上面。这样就实现了类似于 rCore 中的 RAII 风格页表。
+
+### 12 月 4 日
+
+- 使 `spwan_ptr` 接口变得架构无关，将 `PageTable` 以 `Arc` 的形式绑定在 `TaskInner` 上
+- 上下文切换时，利用 `TaskInner` 中的页表进行
