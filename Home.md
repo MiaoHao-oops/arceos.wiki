@@ -96,3 +96,4 @@ ELF 解析加载过程：
 
 - 使 `spwan_ptr` 接口变得架构无关，将 `PageTable` 以 `Arc` 的形式绑定在 `TaskInner` 上
 - 上下文切换时，利用 `TaskInner` 中的页表进行
+- 优化了构建脚本，使得可以和之前的 rust、c 应用兼容
